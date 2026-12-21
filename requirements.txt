@@ -2,7 +2,7 @@
 annotated-types==0.7.0; python_version >= '3.8'
 anyio==4.9.0; python_version >= '3.9'
 attrs==25.3.0; python_version >= '3.8'
-bcv-exchange-rates @ git+https://github.com/tomkat-cr/bcv-exchange-rates@c3278fb9774a0b8f4afa4b7f591fbd97630d474b
+bcv-exchange-rates @ git+https://github.com/tomkat-cr/bcv-exchange-rates@3ab350d736e36adcff3ae7583ecfc672f6ee6062
 beautifulsoup4==4.13.4; python_full_version >= '3.7.0'
 blessed==1.21.0; python_version >= '2.7'
 boto3==1.39.15; python_version >= '3.9'
