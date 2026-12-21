@@ -28,7 +28,8 @@ from chalicelib.utility_general import log_endpoint_debug, \
     log_debug, log_normal
 from chalicelib.api_openai import openai_api_with_defaults
 from chalicelib.api_currency_exchange import (
-    crypto, usdcop, usdveb, veb_cop, usdveb_full, usdveb_monitor)
+    crypto, usdcop, usdveb, veb_cop, usdveb_full, usdveb_monitor,
+    veb_bcv_api)
 
 
 logging.basicConfig(
@@ -537,6 +538,39 @@ def endpoint_usdveb_monitor_plain():
 def endpoint_usdveb_monitor(debug: int):
     log_endpoint_debug(f'/usdveb_monitor/{debug}')
     return usdveb_monitor(str(debug) == "1")
+
+
+@app.route("/bcv_exchange_rates", methods=['GET'])
+def endpoint_bcv_exchange_rates():
+    """BCV official rates as JSON, with the exact digits published by the
+    BCV (e.g. "1011.44722928"). Meant for machine clients; /usdveb is the
+    human-readable version. Returns 502 when the USD rate is not
+    available, and never exposes internal error details."""
+    log_endpoint_debug('/bcv_exchange_rates')
+    try:
+        api_response = veb_bcv_api()
+        result = api_response['data']
+        dolar = result.get('data', {}).get('dolar') or {}
+        available = not api_response['error'] and \
+            not dolar.get('error') and dolar.get('value') is not None
+        if not available:
+            result['error'] = True
+        return Response(
+            body=result,
+            status_code=200 if available else 502,
+            headers={'Content-Type': 'application/json'},
+        )
+    except Exception as err:
+        log_normal(f'/bcv_exchange_rates | unexpected error: {err}')
+        return Response(
+            body={
+                'error': True,
+                'error_message': ['BCV exchange rates are not available'],
+                'data': None,
+            },
+            status_code=502,
+            headers={'Content-Type': 'application/json'},
+        )
 
 
 @app.route("/copveb", methods=['GET'])

@@ -129,6 +129,7 @@ For a full list of commands, you can inspect the `Makefile`.
 - `usdveb`: USD to Venezuelan Bolívar (Bs)
 - `usdveb_monitor`: USD to Venezuelan Bolívar (Bs) with Monitor rate
 - `usdveb_full`: USD to Venezuelan Bolívar (Bs) with official BCV and Monitor rate
+- `bcv_exchange_rates`: BCV official rates as JSON, with the exact digits published by the BCV (for machine clients; returns 502 if the USD rate is not available)
 - `copveb`: COP to Bs
 - `vebcop`: Bs to COP
 - `btc`: Bitcoin to USD
@@ -333,6 +334,7 @@ Para una lista completa de comandos, puedes inspeccionar el `Makefile`.
 - `usdveb`: USD a Bolívar Venezolano (Bs)
 - `usdveb_monitor`: USD a Bolívar Venezolano (Bs) con tasa Monitor
 - `usdveb_full`: USD a Bolívar Venezolano (Bs) con tasa oficial BCV y Monitor
+- `bcv_exchange_rates`: tasas oficiales del BCV en JSON, con los decimales exactos que publica el BCV (para clientes automáticos; responde 502 si no hay tasa del dólar)
 - `copveb`: COP a Bs
 - `vebcop`: Bs a COP
 - `btc`: Bitcoin a USD

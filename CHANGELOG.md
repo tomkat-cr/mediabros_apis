@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](http://semver.org/) and [Keep a Ch
 ---
 
 ### New
+- `GET /bcv_exchange_rates`: BCV official rates as JSON with the exact published digits, for machine clients. Returns 502 with a JSON body (no internal details) when the USD rate is not available.
 
 ### Changes
 
