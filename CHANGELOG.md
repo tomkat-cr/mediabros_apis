@@ -13,6 +13,7 @@ This project adheres to [Semantic Versioning](http://semver.org/) and [Keep a Ch
 ### Changes
 
 ### Fixes
+- `/usdveb` and `/usdvef` no longer crash when the BCV publishes rates with a thousands separator (e.g. "1.011,44722928"): pin bcv-exchange-rates to the fix (tomkat-cr/bcv-exchange-rates#5).
 
 ### Breaks
 
